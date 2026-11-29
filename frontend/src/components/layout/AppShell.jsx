@@ -17,10 +17,10 @@ export default function AppShell({ navSections, area = 'user' }) {
     () => filterNavSections(navSections, IS_DEV),
     [navSections]
   );
-
-  useEffect(() => {
-    drawer.close();
-  }, [pathname, drawer.close]);
+useEffect(() => {
+  drawer.close();
+}, [pathname, drawer.close]);
+  
 
   return (
     <div className="relative z-10 min-h-screen w-full min-w-0 overflow-x-clip">
@@ -48,11 +48,12 @@ export default function AppShell({ navSections, area = 'user' }) {
         </main>
       </div>
 
-      <MobileDrawer
-        isOpen={drawer.isOpen}
-        onClose={drawer.close}
-        sections={sections}
-      />
+      
+<MobileDrawer
+  isOpen={drawer.isOpen}
+  onClose={drawer.close}
+  sections={sections}
+/>
     </div>
   );
 }
